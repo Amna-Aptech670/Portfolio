@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: 'Geist Variable', sans-serif;
+  --font-sans: 'Geist Variable', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-ink: #080A0F;
+  --color-surface: #10141D;
+  --color-panel: #151B26;
+  --color-border: #2D3443;
+  --color-ivory: #F4F0E8;
+  --color-muted: #98A1B3;
+  --color-gold: #D5B166;
+  --color-teal: #6FD6C2;
+  --color-coral: #E88973;
+
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-ivory antialiased;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(213, 177, 102, 0.14), transparent 30rem),
+      radial-gradient(circle at 90% 12%, rgba(111, 214, 194, 0.1), transparent 28rem),
+      linear-gradient(180deg, #080a0f 0%, #0d1119 48%, #080a0f 100%);
+  }
+}
