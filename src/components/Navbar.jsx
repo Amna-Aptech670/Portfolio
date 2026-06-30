@@ -1,20 +1,58 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button } from './ui/button';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from './ui/sheet';
 import { ArrowUpRight, Menu } from 'lucide-react';
 
 const navLinks = [
-  { name: 'Home', path: '#home' },
-  { name: 'About', path: '#about' },
-  { name: 'Projects', path: '#projects' },
-  { name: 'Contact', path: '#contact' },
+  { name: 'Home', href: '#home', id: 'home' },
+  { name: 'About', href: '#about', id: 'about' },
+  { name: 'Skills', href: '#skills', id: 'skills' },
+  { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Contact', href: '#contact', id: 'contact' },
 ];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
-  const navLinkClasses =
-    'relative rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:bg-ivory/5 hover:text-ivory';
+  useEffect(() => {
+    const getActiveSection = () => {
+      const offset = 50;
+      const scrollPosition = window.scrollY + offset;
+
+      let currentSection = 'home';
+
+      navLinks.forEach((link) => {
+        const section = document.getElementById(link.id);
+        if (section) {
+          const sectionTop = section.offsetTop;
+          const sectionBottom = sectionTop + section.offsetHeight;
+
+          if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+            currentSection = link.id;
+          }
+        }
+      });
+
+      setActiveSection(currentSection);
+    };
+
+    getActiveSection();
+    window.addEventListener('scroll', getActiveSection, { passive: true });
+    window.addEventListener('resize', getActiveSection);
+
+    return () => {
+      window.removeEventListener('scroll', getActiveSection);
+      window.removeEventListener('resize', getActiveSection);
+    };
+  }, []);
+
+  const navLinkClasses = (isActive) =>
+    `relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+      isActive
+        ? 'bg-gold/15 text-gold shadow-[0_0_0_1px_rgba(213,177,102,0.2)]'
+        : 'text-muted hover:bg-ivory/5 hover:text-ivory'
+    }`;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-ink/75 backdrop-blur-xl">
@@ -30,7 +68,11 @@ const Navbar = () => {
 
         <nav className="hidden items-center rounded-full border border-white/10 bg-white/4 p-1 shadow-lg shadow-black/10 md:flex">
           {navLinks.map((link) => (
-            <a key={link.path} href={link.path} className={navLinkClasses}>
+            <a
+              key={link.href}
+              href={link.href}
+              className={navLinkClasses(activeSection === link.id)}
+            >
               {link.name}
             </a>
           ))}
@@ -63,11 +105,13 @@ const Navbar = () => {
             </SheetTitle>
             <div className="mt-8 grid gap-3">
               {navLinks.map((link) => (
-                <SheetClose key={link.path} asChild>
+                <SheetClose key={link.href} asChild>
                   <a
-                    href={link.path}
+                    href={link.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className="rounded-xl border border-white/10 bg-white/3 px-4 py-3 text-base font-medium text-ivory transition-colors hover:bg-white/[0.07]"
+                    className={`rounded-xl border border-white/10 bg-white/3 px-4 py-3 text-base font-medium text-ivory transition-colors hover:bg-white/[0.07] ${
+                      activeSection === link.id ? 'border-gold/30 bg-gold/10 text-gold' : ''
+                    }`}
                   >
                     {link.name}
                   </a>

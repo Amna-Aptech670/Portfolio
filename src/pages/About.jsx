@@ -19,7 +19,7 @@ const strengths = [
   },
 ];
 
-const technologies = ['C#', 'ASP.NET Core MVC', 'React', 'SQL Server', 'MySQL', 'JavaScript'];
+const technologies = ['C#', 'ASP.NET Core MVC', 'React.js', 'SQL Server', 'MySQL', 'JavaScript'];
 
 const About = () => {
   return (
@@ -54,7 +54,7 @@ const About = () => {
             </div>
 
             <p className="text-base leading-8 text-muted">
-              Today I build with C#, ASP.NET Core MVC, React, and SQL Server / MySQL.
+              Today I build with C#, ASP.NET Core MVC, React.js, and SQL Server / MySQL / MongoDB.
               I like shaping the whole product path: designing the database, writing
               backend logic, and refining the UI into something clear and responsive.
             </p>

@@ -3,6 +3,7 @@ import React from 'react';
 import About from './About';
 import Projects from './Projects';
 import Contact from './Contact';
+import Skills from './Skills';
 
 
 const Home = () => {
@@ -10,6 +11,7 @@ const Home = () => {
     <div id="home">
       <Hero />
       <About />
+      <Skills />
       <Projects />
       <Contact />
     </div>

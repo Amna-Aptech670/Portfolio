@@ -21,7 +21,7 @@ const Hero = () => {
           </h1>
 
           <p className="mt-7 max-w-2xl text-base leading-8 text-muted sm:text-lg">
-            I work across React, ASP.NET Core, C#, and SQL to turn practical ideas into
+            I work across React.js, ASP.NET Core, C#, and SQL to turn practical ideas into
             clean interfaces, structured backends, and user-friendly workflows.
           </p>
 
