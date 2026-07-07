@@ -41,37 +41,7 @@ const About = () => {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="rounded-[1.75rem] border border-white/10 bg-white/4 p-6 shadow-2xl shadow-black/20 sm:p-8">
-            <div className="mb-8 flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-2xl bg-gold/10 text-gold">
-                <BadgeCheck className="size-5" />
-              </span>
-              <div>
-                <p className="text-sm text-muted">Current focus</p>
-                <h3 className="text-xl font-semibold text-ivory">Internship-ready full-stack work</h3>
-              </div>
-            </div>
-
-            <p className="text-base leading-8 text-muted">
-              Today I build with C#, ASP.NET Core MVC, React.js, and SQL Server / MySQL / MongoDB.
-              I like shaping the whole product path: designing the database, writing
-              backend logic, and refining the UI into something clear and responsive.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-2">
-              {technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border border-gold/20 bg-gold/10 px-3 py-1.5 text-sm font-medium text-gold"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid gap-4">
+         <div className="grid gap-4 mt-12" >
             {strengths.map((item) => (
               <article
                 key={item.title}
@@ -84,7 +54,6 @@ const About = () => {
             ))}
           </div>
         </div>
-      </div>
     </section>
   );
 };
