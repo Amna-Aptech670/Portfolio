@@ -13,6 +13,11 @@ const Hero = () => {
             <span className="size-2 rounded-full bg-teal shadow-[0_0_18px_rgba(111,214,194,0.7)]" />
             Available for internship and junior roles
           </div>
+
+        <p className="mb-3 font-mono text-2xl font-bold tracking-wide text-gold">
+           Hi, I'm Amna Idrees
+        </p>
+
           <h1 className="max-w-none font-display text-4xl font-semibold leading-[1.08] text-ivory sm:text-5xl lg:text-6xl">
             Full-stack developer building polished, reliable web apps.
           </h1>
@@ -52,8 +57,8 @@ const Hero = () => {
           </div>
 
           <div className="mt-10 flex items-center gap-4 text-muted">
-            <a
-              href="https://github.com/amna-670"
+            
+            <a  href="https://github.com/amna-670"
               target="_blank"
               rel="noopener noreferrer"
               className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/3 transition-colors hover:border-gold/40 hover:text-gold"
@@ -62,8 +67,8 @@ const Hero = () => {
               <FaGithub className="size-5" />
             </a>
 
-            <a
-              href="https://www.linkedin.com/in/amna-idrees-1b38a5325"
+            
+             <a href="https://www.linkedin.com/in/amna-idrees-1b38a5325"
               target="_blank"
               rel="noopener noreferrer"
               className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/3 transition-colors hover:border-gold/40 hover:text-gold"
@@ -72,8 +77,8 @@ const Hero = () => {
               <FaLinkedin className="size-5" />
             </a>
 
-            <a
-              href="#contact"
+            
+            <a  href="#contact"
               className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/3 transition-colors hover:border-gold/40 hover:text-gold"
               aria-label="Contact"
             >
