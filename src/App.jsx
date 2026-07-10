@@ -1,8 +1,16 @@
+import { lazy, Suspense } from 'react';
 import MainLayout from './layout/MainLayout';
-import Home from './pages/Home';
+
+const Home = lazy(() => import('./pages/Home'));
 
 function App() {
-  return <MainLayout><Home /></MainLayout>;
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <MainLayout>
+        <Home />
+      </MainLayout>
+    </Suspense>
+  );
 }
 
 export default App;
