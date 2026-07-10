@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   ShoppingBag,
   Store,
+   Globe,
 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { Button } from '@/components/ui/button';
@@ -39,6 +40,7 @@ const projects = [
     description:
       'A responsive multi-page front-end for an eyewear brand, with a homepage carousel, brand/category filtering, and a product comparison feature.',
     github: 'https://github.com/amna-670/eyeonic-ecommerce-website',
+    live: 'https://eyeonic-ecommerce-website.vercel.app/',
     images: ['/projects/Eyeonic/eyeonic-1.png', '/projects/Eyeonic/eyeonic-2.png', '/projects/Eyeonic/eyeonic-3.png', '/projects/Eyeonic/eyeonic-4.png', '/projects/Eyeonic/eyeonic-5.png'],
     icon: Store,
     accent: 'text-gold',
@@ -192,17 +194,33 @@ const Projects = () => {
                   </div>
                 </div>
 
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-11 rounded-full border-white/10 bg-white/3 px-4 text-ivory hover:bg-white/8 lg:self-center"
-                >
-                  <a href={project.github} target="_blank" rel="noopener noreferrer">
-                    <FaGithub className="mr-1 size-4" />
-                    Source
-                    <ArrowUpRight className="ml-1 size-4" />
-                  </a>
-                </Button>
+                <div className="flex gap-3 lg:self-center">
+  <Button
+    asChild
+    variant="outline"
+    className="h-11 rounded-full border-white/10 bg-white/3 px-4 text-ivory hover:bg-white/8"
+  >
+    <a href={project.github} target="_blank" rel="noopener noreferrer">
+      <FaGithub className="mr-1 size-4" />
+      Source
+      <ArrowUpRight className="ml-1 size-4" />
+    </a>
+  </Button>
+
+  {project.live && (
+    <Button
+      asChild
+      variant="outline"
+      className="h-11 rounded-full border-white/10 bg-white/3 px-4 text-ivory hover:bg-white/8"
+    >
+      <a href={project.live} target="_blank" rel="noopener noreferrer">
+        <Globe className="mr-1 size-4" />
+        Live Demo
+        <ArrowUpRight className="ml-1 size-4" />
+      </a>
+    </Button>
+  )}
+</div>
               </div>
             </article>
           ))}
