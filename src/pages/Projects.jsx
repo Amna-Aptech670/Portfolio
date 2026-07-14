@@ -8,12 +8,24 @@ import {
   ShoppingBag,
   Store,
    Globe,
+   LayoutGrid,
 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from '@/components/ui/dialog';
 
 const projects = [
+   {
+    title: 'Admin Dashboard - E-Commerce Management',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'shadcn/ui'],
+    description:
+      'A responsive admin dashboard for managing an e-commerce catalog, with authentication, protected routing, product management, and dark/light theme support.',
+    github: 'https://github.com/amna-670/admin-dashboard',
+    live: 'https://product-admin-portal.vercel.app/login',
+    images: ['/projects/Admin-Dashboard/admin-dashboard-1.png', '/projects/Admin-Dashboard/admin-dashboard-2.png', '/projects/Admin-Dashboard/admin-dashboard-3.png', '/projects/Admin-Dashboard/admin-dashboard-4.png'],
+    icon: LayoutGrid,
+    accent: 'text-blue',
+  },
   {
     title: 'ABCD Mall Management System',
     stack: ['ASP.NET Core MVC', 'C#', 'SQL Server'],
