@@ -22,7 +22,7 @@ const projects = [
       'A responsive admin dashboard for managing an e-commerce catalog, with authentication, protected routing, product management, and dark/light theme support.',
     github: 'https://github.com/amna-670/admin-dashboard',
     live: 'https://product-admin-portal.vercel.app/login',
-    images: ['/projects/Admin-Dashboard/admin-dashboard-1.png', '/projects/Admin-Dashboard/admin-dashboard-2.png', '/projects/Admin-Dashboard/admin-dashboard-3.png', '/projects/Admin-Dashboard/admin-dashboard-4.png'],
+    images: ['/projects/Admin-Dashboard/admin-dashboard-1.webp', '/projects/Admin-Dashboard/admin-dashboard-2.webp', '/projects/Admin-Dashboard/admin-dashboard-3.webp', '/projects/Admin-Dashboard/admin-dashboard-4.webp'],
     icon: LayoutGrid,
     accent: 'text-blue',
   },
@@ -32,7 +32,7 @@ const projects = [
     description:
       'A full-stack mall management system with an admin dashboard for shops, movies, food courts, tickets, and feedback. Built with MVC separation of concerns and validation logic for data integrity.',
     github: 'https://github.com/amna-670/ABCDMallWebsite',
-    images: ['/projects/ABCD-Mall/abcd-mall-1.png', '/projects/ABCD-Mall/abcd-mall-2.png', '/projects/ABCD-Mall/abcd-mall-3.png', '/projects/ABCD-Mall/abcd-mall-4.png'],
+    images: ['/projects/ABCD-Mall/abcd-mall-1.webp', '/projects/ABCD-Mall/abcd-mall-2.webp', '/projects/ABCD-Mall/abcd-mall-3.webp', '/projects/ABCD-Mall/abcd-mall-4.webp'],
     icon: LayoutDashboard,
     accent: 'text-teal',
   },
@@ -42,7 +42,7 @@ const projects = [
     description:
       'A full-stack e-commerce platform for a cosmetics and jewelry brand, with category filtering, a cart and checkout flow, and an admin panel with full CRUD, sales reports, and database backups.',
     github: 'https://github.com/amna-670/GlamAura',
-    images: ['/projects/Glamaura/glamaura-1.png', '/projects/Glamaura/glamaura-2.png', '/projects/Glamaura/glamaura-3.png', '/projects/Glamaura/glamaura-4.png', '/projects/Glamaura/glamaura-5.png'],
+    images: ['/projects/Glamaura/glamaura-1.webp', '/projects/Glamaura/glamaura-2.webp', '/projects/Glamaura/glamaura-3.webp', '/projects/Glamaura/glamaura-4.webp', '/projects/Glamaura/glamaura-5.webp'],
     icon: ShoppingBag,
     accent: 'text-coral',
   },
@@ -53,7 +53,7 @@ const projects = [
       'A responsive multi-page front-end for an eyewear brand, with a homepage carousel, brand/category filtering, and a product comparison feature.',
     github: 'https://github.com/amna-670/eyeonic-ecommerce-website',
     live: 'https://eyeonic-ecommerce-website.vercel.app/',
-    images: ['/projects/Eyeonic/eyeonic-1.png', '/projects/Eyeonic/eyeonic-2.png', '/projects/Eyeonic/eyeonic-3.png', '/projects/Eyeonic/eyeonic-4.png', '/projects/Eyeonic/eyeonic-5.png'],
+    images: ['/projects/Eyeonic/eyeonic-1.webp', '/projects/Eyeonic/eyeonic-2.webp', '/projects/Eyeonic/eyeonic-3.webp', '/projects/Eyeonic/eyeonic-4.webp', '/projects/Eyeonic/eyeonic-5.webp'],
     icon: Store,
     accent: 'text-gold',
   },
@@ -86,6 +86,7 @@ const ProjectThumbnail = ({ project }) => {
             <img
               src={images[0]}
               alt={`${project.title} preview`}
+              loading="lazy"
               onError={() => setImageFailed(true)}
               className="size-full object-cover transition-transform duration-500 group-hover/image:scale-110"
             />
@@ -108,6 +109,7 @@ const ProjectThumbnail = ({ project }) => {
             <img
               src={images[activeIndex]}
               alt={`${project.title} screenshot ${activeIndex + 1}`}
+              loading="lazy"
               className="size-full rounded-xl object-contain"
             />
 

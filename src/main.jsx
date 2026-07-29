@@ -6,9 +6,9 @@ import { BrowserRouter } from 'react-router-dom'
 
 createRoot(document.getElementById('root')).render(
   <>
-  <Analytics/>
-     <BrowserRouter>
-    <App />
+    <Analytics />
+    <BrowserRouter>
+      <App />
     </BrowserRouter>
-    </>
+  </>
 )
