@@ -29,6 +29,7 @@ const projects = [
     stack: ['ASP.NET Core MVC', 'C#', 'SQL Server'],
     description: 'A full-stack mall management system with an admin dashboard for shops, movies, food courts, tickets, and feedback. Built with MVC separation of concerns and validation logic for data integrity.',
     github: 'https://github.com/amna-670/ABCDMallWebsite',
+    live: 'http://amna-abcdmall.runasp.net/',
     images: [
       '/projects/ABCD-Mall/abcd-mall-1.webp',
       '/projects/ABCD-Mall/abcd-mall-2.webp',
